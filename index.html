@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards AWS Cloud Practitioner (CLF-C02) — 132 Serviços e Bancos</title>
+  <meta name="description" content="Baralho interativo de flashcards para a certificação AWS Certified Cloud Practitioner (CLF-C02) com 132 serviços e bancos de dados, 2 opções de resposta e palavras-chave." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-alt: #f8fafc;
+      --border: #dce2ea;
+      --text: #161e2e;
+      --muted: #556274;
+      --nav-bg: #232f3e;
+      --nav-text: #ffffff;
+      --accent: #ff9900;
+      --accent-dark: #e68a00;
+      --primary: #0073bb;
+      --primary-hover: #005d99;
+      --primary-fg: #ffffff;
+      --secondary-bg: #eef2f6;
+      --secondary-fg: #1e293b;
+      --success: #15803d;
+      --success-bg: #ecfdf5;
+      --success-border: #22c55e;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1724;
+      --card: #162032;
+      --card-alt: #1c2940;
+      --border: #2b3b55;
+      --text: #f1f5f9;
+      --muted: #9aa9be;
+      --nav-bg: #0b111c;
+      --nav-text: #f8fafc;
+      --accent: #ff9900;
+      --accent-dark: #ffb84d;
+      --primary: #3b9eff;
+      --primary-hover: #60b0ff;
+      --primary-fg: #08121e;
+      --secondary-bg: #223047;
+      --secondary-fg: #e2e8f0;
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-border: #22c55e;
+      --error: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.14);
+      --error-border: #ef4444;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar {
+      background-color: var(--nav-bg);
+      color: var(--nav-text);
+      border-bottom: 3px solid var(--accent);
+      padding: 14px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-exam {
+      background-color: var(--accent);
+      color: #111827;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--nav-text);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 20px auto;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select.filter-select {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    select.filter-select:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--secondary-bg);
+      color: var(--secondary-fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      filter: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--secondary-bg);
+    }
+
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .score-pill strong {
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--secondary-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.25s ease;
+      width: 0%;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      background: var(--secondary-bg);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .counter-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-question {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .flashcard {
+        padding: 16px;
+      }
+      .card-question {
+        font-size: 1rem;
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card-alt);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--secondary-bg);
+      color: var(--secondary-fg);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+    }
+
+    .option-btn.opt-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .option-btn.opt-correct .option-letter {
+      background: var(--success-border);
+      color: #ffffff;
+    }
+
+    .option-btn.opt-wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .option-btn.opt-wrong .option-letter {
+      background: var(--error-border);
+      color: #ffffff;
+    }
+
+    .option-btn.opt-dim {
+      opacity: 0.55;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feedback-box.fb-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .feedback-box.fb-wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .fb-correct .feedback-title {
+      color: var(--success);
+    }
+
+    .fb-wrong .feedback-title {
+      color: var(--error);
+    }
+
+    .feedback-tip {
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shortcuts-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .shortcuts-hint {
+        display: none;
+      }
+    }
+
+    .summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 6px 0;
+    }
+
+    .summary-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer.page-footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">
+          <span>Flashcards AWS Cloud Practitioner</span>
+          <span class="badge-exam">CLF-C02</span>
+        </div>
+        <div class="brand-sub">Todos os 132 serviços e bancos de dados da prova • 2 opções por pergunta</div>
+      </div>
+      <button id="themeBtn" type="button" class="theme-btn" aria-label="Alternar tema claro e escuro">
+        🌙 Modo Escuro
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar" aria-label="Controles do baralho">
+      <div class="controls-left">
+        <select id="categoryFilter" class="filter-select" aria-label="Filtrar categoria">
+          <option value="all">Todos os serviços e bancos (132)</option>
+          <option value="db">Bancos de Dados (12)</option>
+          <option value="sec">Segurança e Conformidade (23)</option>
+          <option value="comp">Computação (15)</option>
+          <option value="stor">Armazenamento (20)</option>
+          <option value="net">Redes e Entrega (13)</option>
+          <option value="ana">Analytics, Mensageria e DevOps (18)</option>
+          <option value="ai">Inteligência Artificial e ML (11)</option>
+          <option value="ops">Operações, Migração e Custos (20)</option>
+        </select>
+        <button id="shuffleBtn" type="button" class="btn">🔀 Embaralhar</button>
+        <button id="wrongOnlyBtn" type="button" class="btn" disabled>Só errados (0)</button>
+        <button id="resetBtn" type="button" class="btn btn-ghost">↺ Reiniciar</button>
+      </div>
+      <div id="scoreText" class="score-pill">
+        Acertos: <strong>0/0</strong> (0%)
+      </div>
+    </section>
+
+    <div class="progress-track" aria-label="Progresso no baralho">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+
+    <section id="cardBox" class="flashcard" aria-live="polite"></section>
+
+    <nav class="nav-bar" aria-label="Navegação entre cards">
+      <button id="prevBtn" type="button" class="btn">← Anterior</button>
+      <span class="shortcuts-hint">Atalhos: A / B ou 1 / 2 para responder • ← / → para navegar</span>
+      <button id="nextBtn" type="button" class="btn btn-primary">Próximo →</button>
+    </nav>
+  </main>
+
+  <footer class="page-footer">
+    Material de revisão para AWS Certified Cloud Practitioner (CLF-C02) • Seu progresso fica salvo automaticamente neste navegador.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "aws_clf_c02_flashcards_v1";
+    const THEME_KEY = "aws_clf_c02_theme_v1";
+
+    const CAT_LABELS = {
+      db: "Bancos de Dados",
+      sec: "Segurança e Conformidade",
+      comp: "Computação",
+      stor: "Armazenamento",
+      net: "Redes e Entrega",
+      ana: "Analytics, Mensageria e DevOps",
+      ai: "Inteligência Artificial e ML",
+      ops: "Operações, Migração e Custos"
+    };
+
+    const CARDS = [
+      // BANCOS DE DADOS (12)
+      {
+        id: 1, cat: "db",
+        desc: "Serviço gerenciado para bancos de dados relacionais (SQL) tradicionais como MySQL, PostgreSQL, MariaDB, Oracle e SQL Server, com backups automáticos e patches gerenciados pela AWS.",
+        answer: "Amazon RDS", distractor: "Amazon DynamoDB",
+        keyword: "SQL gerenciado / OLTP",
+        tip: "RDS cuida de bancos relacionais com tabelas e SQL; DynamoDB é NoSQL."
+      },
+      {
+        id: 2, cat: "db",
+        desc: "Banco de dados relacional nativo da nuvem, compatível com MySQL (até 5x mais rápido) e PostgreSQL (até 3x mais rápido), que replica 6 cópias dos dados em 3 Zonas de Disponibilidade.",
+        answer: "Amazon Aurora", distractor: "Amazon Redshift",
+        keyword: "5x MySQL / 6 cópias em 3 AZs",
+        tip: "Aurora é relacional transacional (OLTP); Redshift é Data Warehouse analítico."
+      },
+      {
+        id: 3, cat: "db",
+        desc: "Recurso de banco relacional que cria uma réplica síncrona em outra Zona de Disponibilidade com failover automático para manter a aplicação no ar se uma AZ falhar.",
+        answer: "RDS Multi-AZ", distractor: "RDS Read Replicas",
+        keyword: "Alta disponibilidade e failover",
+        tip: "Multi-AZ serve para failover em falhas; Read Replicas serve para escalar leitura."
+      },
+      {
+        id: 4, cat: "db",
+        desc: "Recurso de banco relacional que cria cópias assíncronas para desviar consultas de relatórios pesados e escalar o desempenho de leitura sem sobrecarregar o banco primário.",
+        answer: "RDS Read Replicas", distractor: "RDS Multi-AZ",
+        keyword: "Escala de leitura (Read throughput)",
+        tip: "Read Replicas acelera consultas SELECT; Multi-AZ é focado em failover síncrono."
+      },
+      {
+        id: 5, cat: "db",
+        desc: "Banco de dados NoSQL de chave-valor e documentos, 100% sem servidor (serverless), que oferece latência de milissegundos de um dígito em qualquer escala.",
+        answer: "Amazon DynamoDB", distractor: "Amazon RDS",
+        keyword: "NoSQL / Milissegundos de 1 dígito",
+        tip: "DynamoDB é NoSQL serverless ultrarrápido; RDS roda bancos SQL relacionais."
+      },
+      {
+        id: 6, cat: "db",
+        desc: "Recurso NoSQL que replica tabelas automaticamente entre múltiplas Regiões da AWS em modo ativo-ativo para leituras e gravações locais rápidas no mundo todo.",
+        answer: "DynamoDB Global Tables", distractor: "RDS Multi-AZ",
+        keyword: "Multi-Região ativo-ativo",
+        tip: "Global Tables replica entre Regiões no DynamoDB; Multi-AZ replica entre AZs no RDS."
+      },
+      {
+        id: 7, cat: "db",
+        desc: "Data Warehouse corporativo baseado em SQL e armazenamento colunar para executar consultas analíticas complexas e relatórios de BI em petabytes de dados.",
+        answer: "Amazon Redshift", distractor: "Amazon DynamoDB",
+        keyword: "Data Warehouse / OLAP",
+        tip: "Redshift faz analytics pesado (OLAP); DynamoDB atende apps rápidos (OLTP NoSQL)."
+      },
+      {
+        id: 8, cat: "db",
+        desc: "Serviço gerenciado de cache e armazenamento em memória RAM (compatível com Redis e Memcached) que reduz o tempo de resposta de leitura para microssegundos.",
+        answer: "Amazon ElastiCache", distractor: "Amazon DynamoDB",
+        keyword: "Cache em memória (Redis/Memcached)",
+        tip: "ElastiCache lê direto da RAM em microssegundos; DynamoDB é banco NoSQL em disco/SSD."
+      },
+      {
+        id: 9, cat: "db",
+        desc: "Banco de dados NoSQL gerenciado voltado para armazenar e consultar documentos JSON flexíveis com compatibilidade para cargas de trabalho do MongoDB.",
+        answer: "Amazon DocumentDB", distractor: "Amazon DynamoDB",
+        keyword: "Compatível com MongoDB",
+        tip: "DocumentDB foca em compatibilidade com MongoDB; DynamoDB usa API própria da AWS."
+      },
+      {
+        id: 10, cat: "db",
+        desc: "Banco de dados de grafos totalmente gerenciado, otimizado para mapear relacionamentos altamente conectados como redes sociais, recomendações e detecção de fraudes.",
+        answer: "Amazon Neptune", distractor: "Amazon DocumentDB",
+        keyword: "Banco de Grafos (Graph DB)",
+        tip: "Neptune conecta nós e relacionamentos em grafos; DocumentDB guarda documentos JSON."
+      },
+      {
+        id: 11, cat: "db",
+        desc: "Banco de dados NoSQL de colunas largas, sem servidor e totalmente gerenciado, compatível com código e drivers do Apache Cassandra.",
+        answer: "Amazon Keyspaces", distractor: "Amazon DocumentDB",
+        keyword: "Compatível com Apache Cassandra",
+        tip: "Keyspaces roda cargas do Apache Cassandra; DocumentDB roda cargas do MongoDB."
+      },
+      {
+        id: 12, cat: "db",
+        desc: "Banco de dados serverless rápido e escalável projetado para armazenar e analisar dados de séries temporais (como telemetria de sensores IoT ordenados por data e hora).",
+        answer: "Amazon Timestream", distractor: "Amazon Neptune",
+        keyword: "Séries temporais / Telemetria IoT",
+        tip: "Timestream analisa dados ao longo do tempo; Neptune analisa redes de relacionamentos."
+      },
+
+      // SEGURANÇA E CONFORMIDADE (23)
+      {
+        id: 13, cat: "sec",
+        desc: "Serviço global gratuito para gerenciar identidades (usuários, grupos e funções/roles) e controlar permissões granulares usando o princípio do menor privilégio.",
+        answer: "AWS IAM", distractor: "AWS Organizations",
+        keyword: "Usuários, Roles e Least Privilege",
+        tip: "IAM controla permissões dentro da conta; Organizations gerencia várias contas."
+      },
+      {
+        id: 14, cat: "sec",
+        desc: "Serviço centralizado de login único (SSO) para funcionários acessarem múltiplas contas da AWS e aplicativos corporativos com uma única credencial de trabalho.",
+        answer: "AWS IAM Identity Center", distractor: "Amazon Cognito",
+        keyword: "SSO corporativo / Múltiplas contas",
+        tip: "IAM Identity Center é para funcionários internos; Cognito é para clientes de apps."
+      },
+      {
+        id: 15, cat: "sec",
+        desc: "Serviço de autenticação para aplicativos web e móveis que permite aos clientes finais fazer login com e-mail ou provedores sociais como Google, Apple e Facebook.",
+        answer: "Amazon Cognito", distractor: "AWS IAM Identity Center",
+        keyword: "Login social em apps móveis/web",
+        tip: "Cognito autentica clientes externos de apps; Identity Center faz SSO da equipe interna."
+      },
+      {
+        id: 16, cat: "sec",
+        desc: "Serviço que agrupa múltiplas contas em Unidades Organizacionais (OUs) e aplica políticas de controle (guardrails) que limitam as permissões máximas até do usuário root.",
+        answer: "AWS Organizations / SCP", distractor: "AWS IAM",
+        keyword: "SCP / Teto máximo de permissões",
+        tip: "SCPs no Organizations definem o teto de todas as contas; IAM dá permissões na conta."
+      },
+      {
+        id: 17, cat: "sec",
+        desc: "Serviço padrão gerenciado para criar, controlar e gerenciar o ciclo de vida de chaves criptográficas usadas para criptografar dados em repouso no EBS, S3 e RDS.",
+        answer: "AWS KMS", distractor: "AWS Secrets Manager",
+        keyword: "Chaves criptográficas / Dados em repouso",
+        tip: "KMS gerencia chaves matemáticas de criptografia; Secrets Manager guarda senhas e tokens."
+      },
+      {
+        id: 18, cat: "sec",
+        desc: "Serviço que fornece módulos de segurança de hardware físicos dedicados (inquilino único / single-tenant) na nuvem quando a empresa exige controle exclusivo das chaves.",
+        answer: "AWS CloudHSM", distractor: "AWS KMS",
+        keyword: "HSM físico dedicado / Single-tenant",
+        tip: "CloudHSM dá hardware dedicado exclusivo ao cliente; KMS é serviço multilocatário gerenciado."
+      },
+      {
+        id: 19, cat: "sec",
+        desc: "Cofre gerenciado para armazenar senhas de banco de dados e chaves de API externas com suporte à rotação automática das credenciais sem interromper o código.",
+        answer: "AWS Secrets Manager", distractor: "AWS KMS",
+        keyword: "Senhas de banco / Rotação automática",
+        tip: "Secrets Manager guarda e rotaciona senhas; KMS gerencia chaves de criptografia de dados."
+      },
+      {
+        id: 20, cat: "sec",
+        desc: "Serviço gratuito para provisionar, gerenciar e renovar automaticamente certificados digitais públicos SSL/TLS (HTTPS) integrados ao CloudFront e Load Balancers.",
+        answer: "AWS Certificate Manager (ACM)", distractor: "AWS KMS",
+        keyword: "Certificados SSL/TLS / Cadeado HTTPS",
+        tip: "ACM gerencia certificados HTTPS gratuitos; KMS gerencia chaves para criptografar discos."
+      },
+      {
+        id: 21, cat: "sec",
+        desc: "Firewall de aplicação web que filtra requisições HTTP/HTTPS na Camada 7 contra ataques como SQL Injection, Cross-Site Scripting (XSS) e bloqueia países.",
+        answer: "AWS WAF", distractor: "AWS Shield",
+        keyword: "Camada 7 / SQLi, XSS e bloqueio por país",
+        tip: "WAF bloqueia ataques web e geo-bloqueio; Shield protege contra ataques DDoS."
+      },
+      {
+        id: 22, cat: "sec",
+        desc: "Serviço gerenciado de proteção contra ataques de Negação de Serviço Distribuída (DDoS) nas camadas 3 e 4, com plano Standard gratuito e plano Advanced com equipe SRT.",
+        answer: "AWS Shield", distractor: "AWS WAF",
+        keyword: "Proteção DDoS / Equipe SRT",
+        tip: "Shield combate DDoS volumétrico; WAF filtra conteúdo HTTP malicioso como SQL Injection."
+      },
+      {
+        id: 23, cat: "sec",
+        desc: "Serviço que centraliza a configuração e aplicação de regras de firewall (WAF, Shield e Security Groups) de uma só vez em todas as contas de uma organização.",
+        answer: "AWS Firewall Manager", distractor: "AWS WAF",
+        keyword: "Governança centralizada de firewalls",
+        tip: "Firewall Manager distribui regras entre contas do Organizations; WAF filtra o tráfego web."
+      },
+      {
+        id: 24, cat: "sec",
+        desc: "Serviço de detecção inteligente de ameaças que usa Machine Learning para analisar logs (CloudTrail, VPC Flow Logs e DNS) e alertar sobre invasões ou mineração de cripto.",
+        answer: "Amazon GuardDuty", distractor: "Amazon Inspector",
+        keyword: "Detecção de ameaças via logs",
+        tip: "GuardDuty detecta ataques e comportamento anômalo na rede; Inspector busca CVEs."
+      },
+      {
+        id: 25, cat: "sec",
+        desc: "Serviço automatizado de gerenciamento de vulnerabilidades que varre instâncias EC2, imagens no ECR e funções Lambda em busca de falhas de software (CVEs) e portas expostas.",
+        answer: "Amazon Inspector", distractor: "Amazon GuardDuty",
+        keyword: "Vulnerabilidades (CVEs) em EC2/ECR",
+        tip: "Inspector checa softwares desatualizados e CVEs; GuardDuty monitora ameaças em logs."
+      },
+      {
+        id: 26, cat: "sec",
+        desc: "Serviço de segurança de dados que usa Machine Learning para descobrir, classificar e alertar sobre dados sensíveis (cartões de crédito, CPFs e PII) em buckets do Amazon S3.",
+        answer: "Amazon Macie", distractor: "Amazon GuardDuty",
+        keyword: "Dados sensíveis (PII) no S3",
+        tip: "Macie protege dados confidenciais dentro do S3; GuardDuty detecta invasões em logs."
+      },
+      {
+        id: 27, cat: "sec",
+        desc: "Painel central que agrega alertas de segurança (GuardDuty, Inspector, Macie) e avalia continuamente a conformidade das contas contra padrões como CIS Benchmark.",
+        answer: "AWS Security Hub", distractor: "Amazon Detective",
+        keyword: "Centraliza alertas / Postura CIS",
+        tip: "Security Hub consolida alertas e postura; Detective investiga a causa raiz com grafos."
+      },
+      {
+        id: 28, cat: "sec",
+        desc: "Serviço que facilita a investigação forense e análise da causa raiz de incidentes de segurança usando gráficos interativos de relacionamento de eventos.",
+        answer: "Amazon Detective", distractor: "AWS Security Hub",
+        keyword: "Causa raiz / Investigação forense",
+        tip: "Detective ajuda a investigar o porquê de um ataque; Security Hub agrega os alertas."
+      },
+      {
+        id: 29, cat: "sec",
+        desc: "Portal oficial gratuito para baixar relatórios de auditoria e conformidade da própria AWS (como SOC 1/2/3, ISO 27001 e PCI-DSS) e aceitar acordos regulatórios como BAA.",
+        answer: "AWS Artifact", distractor: "AWS Config",
+        keyword: "Relatórios SOC/ISO/PCI da AWS",
+        tip: "Artifact entrega relatórios de auditoria da AWS; Config audita configurações dos seus recursos."
+      },
+      {
+        id: 30, cat: "sec",
+        desc: "Serviço de auditoria e governança que registra todas as chamadas de API e logins feitos na conta, permitindo descobrir QUEM excluiu ou alterou um recurso e quando.",
+        answer: "AWS CloudTrail", distractor: "AWS Config",
+        keyword: "Quem chamou a API / Auditoria",
+        tip: "CloudTrail grava quem fez a ação na API; Config grava o estado da configuração ao longo do tempo."
+      },
+      {
+        id: 31, cat: "sec",
+        desc: "Serviço que registra o histórico contínuo de alterações de configuração dos recursos da AWS e verifica automaticamente se obedecem às regras de conformidade da empresa.",
+        answer: "AWS Config", distractor: "AWS CloudTrail",
+        keyword: "Histórico de configuração e regras",
+        tip: "Config monitora como o recurso está configurado; CloudTrail audita quem executou ações de API."
+      },
+      {
+        id: 32, cat: "sec",
+        desc: "Firewall virtual stateful aplicado no nível da instância EC2 (interface de rede), aceitando apenas regras de permissão e liberando o tráfego de retorno automaticamente.",
+        answer: "Security Groups", distractor: "Network ACL (NACL)",
+        keyword: "Stateful / Nível de instância / Allow",
+        tip: "Security Group é stateful na instância e só permite; NACL é stateless na subnet."
+      },
+      {
+        id: 33, cat: "sec",
+        desc: "Camada de segurança stateless aplicada no nível da sub-rede da VPC, avaliada em ordem numérica, que aceita tanto regras explícitas de PERMITIR quanto de NEGAR tráfego.",
+        answer: "Network ACL (NACL)", distractor: "Security Groups",
+        keyword: "Stateless / Nível de subnet / Allow e Deny",
+        tip: "NACL bloqueia IPs na sub-rede com regras Allow/Deny; Security Group é stateful na instância."
+      },
+      {
+        id: 34, cat: "sec",
+        desc: "Recurso que analisa políticas de buckets S3, chaves KMS e IAM Roles para identificar se algum recurso foi compartilhado indevidamente com entidades externas à conta ou organização.",
+        answer: "AWS IAM Access Analyzer", distractor: "IAM Credential Report",
+        keyword: "Recursos compartilhados externamente",
+        tip: "Access Analyzer acha acessos externos a recursos; Credential Report audita senhas de usuários."
+      },
+      {
+        id: 35, cat: "sec",
+        desc: "Relatório em formato CSV para download que lista todos os usuários do IAM da conta junto com a idade das senhas, uso de MFA e data da última rotação de chaves de acesso.",
+        answer: "IAM Credential Report", distractor: "AWS IAM Access Analyzer",
+        keyword: "Auditoria de senhas, chaves e MFA",
+        tip: "Credential Report audita credenciais de usuários; Access Analyzer audita compartilhamento externo."
+      },
+
+      // COMPUTAÇÃO (15)
+      {
+        id: 36, cat: "comp",
+        desc: "Serviço de Infraestrutura como Serviço (IaaS) que fornece máquinas virtuais redimensionáveis na nuvem, deixando o controle e a manutenção do sistema operacional com o cliente.",
+        answer: "Amazon EC2", distractor: "AWS Lambda",
+        keyword: "Máquinas virtuais / IaaS / Controle do SO",
+        tip: "EC2 entrega VMs onde você cuida do SO; Lambda executa funções sem gerenciar servidores."
+      },
+      {
+        id: 37, cat: "comp",
+        desc: "Serviço de computação sem servidor (serverless) acionado por eventos que executa funções de código diretamente e cobra apenas pelo tempo de execução em milissegundos.",
+        answer: "AWS Lambda", distractor: "Amazon EC2",
+        keyword: "Serverless / Por eventos / Milissegundos",
+        tip: "Lambda roda código sem servidores e cobra por execução; EC2 aluga servidores virtuais."
+      },
+      {
+        id: 38, cat: "comp",
+        desc: "Serviço de Plataforma como Serviço (PaaS) para implantar aplicações web (Java, Python, Node) rapidamente: você envia só o código e a AWS cria EC2, Load Balancer e Auto Scaling.",
+        answer: "AWS Elastic Beanstalk", distractor: "AWS CloudFormation",
+        keyword: "PaaS / Deploy rápido de código web",
+        tip: "Beanstalk faz deploy de apps web automaticamente; CloudFormation cria infra via templates IaC."
+      },
+      {
+        id: 39, cat: "comp",
+        desc: "Serviço de nuvem simplificado com servidores virtuais pré-configurados, banco e rede em pacotes de preço mensal fixo e previsível, ideal para projetos pequenos e iniciantes.",
+        answer: "Amazon Lightsail", distractor: "Amazon EC2",
+        keyword: "Pacote simples / Preço mensal fixo",
+        tip: "Lightsail oferece pacotes fechados simples e baratos; EC2 oferece controle completo e escala."
+      },
+      {
+        id: 40, cat: "comp",
+        desc: "Recurso que monitora a demanda e adiciona ou remove instâncias Amazon EC2 automaticamente para manter o desempenho em picos de tráfego e economizar nos horários vazios.",
+        answer: "Amazon EC2 Auto Scaling", distractor: "Elastic Load Balancing (ELB)",
+        keyword: "Elasticidade / Adiciona e remove máquinas",
+        tip: "Auto Scaling ajusta a quantidade de instâncias; ELB distribui o tráfego entre elas."
+      },
+      {
+        id: 41, cat: "comp",
+        desc: "Serviço que distribui o tráfego de entrada entre múltiplas instâncias EC2 ou contêineres saudáveis em várias AZs, realizando verificações contínuas de integridade (health checks).",
+        answer: "Elastic Load Balancing (ELB)", distractor: "Amazon EC2 Auto Scaling",
+        keyword: "Distribui tráfego / Health checks",
+        tip: "ELB reparte o tráfego e evita máquinas com falha; Auto Scaling cria ou desliga máquinas."
+      },
+      {
+        id: 42, cat: "comp",
+        desc: "Serviço de orquestração de contêineres proprietário e altamente escalável da própria AWS para executar aplicações empacotadas em Docker sem precisar operar Kubernetes.",
+        answer: "Amazon ECS", distractor: "Amazon EKS",
+        keyword: "Orquestrador de contêineres nativo AWS",
+        tip: "ECS é o orquestrador nativo da AWS; EKS é o serviço gerenciado para Kubernetes."
+      },
+      {
+        id: 43, cat: "comp",
+        desc: "Serviço gerenciado que executa clusters Kubernetes na AWS sem que o cliente precise instalar ou manter manualmente os servidores do plano de controle (Control Plane).",
+        answer: "Amazon EKS", distractor: "Amazon ECS",
+        keyword: "Kubernetes gerenciado",
+        tip: "EKS roda Kubernetes padrão de mercado; ECS é o orquestrador próprio da AWS."
+      },
+      {
+        id: 44, cat: "comp",
+        desc: "Mecanismo de computação serverless compatível com ECS e EKS que permite rodar contêineres Docker sem precisar provisionar, configurar ou gerenciar nenhuma instância EC2.",
+        answer: "AWS Fargate", distractor: "Amazon ECR",
+        keyword: "Serverless para contêineres",
+        tip: "Fargate executa contêineres sem gerenciar servidores; ECR apenas guarda as imagens."
+      },
+      {
+        id: 45, cat: "comp",
+        desc: "Registro privado totalmente gerenciado onde desenvolvedores armazenam, gerenciam, criptografam e distribuem suas imagens de contêiner Docker na AWS.",
+        answer: "Amazon ECR", distractor: "Amazon ECS",
+        keyword: "Repositório de imagens Docker",
+        tip: "ECR armazena as imagens Docker (como um depósito); ECS orquestra a execução delas."
+      },
+      {
+        id: 46, cat: "comp",
+        desc: "Serviço totalmente gerenciado que planeja, agenda e executa centenas de milhares de trabalhos de computação em lote (batch jobs), ajustando recursos automaticamente.",
+        answer: "AWS Batch", distractor: "AWS Lambda",
+        keyword: "Trabalhos em lote (Batch jobs)",
+        tip: "Batch executa longas filas de processamento pesado; Lambda roda funções rápidas por evento."
+      },
+      {
+        id: 47, cat: "comp",
+        desc: "Solução híbrida que entrega racks de hardware físico oficiais da AWS para serem instalados dentro do data center local (on-premises) do cliente.",
+        answer: "AWS Outposts", distractor: "AWS Local Zones",
+        keyword: "Hardware físico AWS no data center local",
+        tip: "Outposts vai para dentro do prédio do cliente; Local Zones fica em prédios da AWS nas cidades."
+      },
+      {
+        id: 48, cat: "comp",
+        desc: "Extensão de uma Região da AWS que posiciona computação e armazenamento em grandes centros urbanos para atender aplicações locais com latência de milissegundos de um dígito.",
+        answer: "AWS Local Zones", distractor: "AWS Outposts",
+        keyword: "Proximidade de grandes cidades",
+        tip: "Local Zones fica próximo a metrópoles sem hardware do cliente; Outposts instala rack no cliente."
+      },
+      {
+        id: 49, cat: "comp",
+        desc: "Infraestrutura da AWS incorporada diretamente dentro das redes 5G das operadoras de telecomunicações para aplicativos móveis que exigem latência ultrabaixa na borda.",
+        answer: "AWS Wavelength", distractor: "AWS Local Zones",
+        keyword: "Redes 5G de operadoras móveis",
+        tip: "Wavelength integra-se às operadoras 5G; Local Zones atende grandes cidades em geral."
+      },
+      {
+        id: 50, cat: "comp",
+        desc: "Serviço automatizado que simplifica a criação, aplicação de patches, testes e distribuição recorrente de imagens de máquinas personalizadas e seguras (AMIs) para o EC2.",
+        answer: "EC2 Image Builder", distractor: "Amazon Machine Image (AMI)",
+        keyword: "Automatiza criação e teste de AMIs",
+        tip: "Image Builder é a ferramenta que fabrica e testa as imagens; AMI é a imagem final."
+      },
+
+      // ARMAZENAMENTO (20)
+      {
+        id: 51, cat: "stor",
+        desc: "Armazenamento de objetos em buckets com escalabilidade ilimitada, 99,999999999% (11 noves) de durabilidade e acesso direto via URL HTTP/HTTPS para sites, fotos e backups.",
+        answer: "Amazon S3", distractor: "Amazon EBS",
+        keyword: "Objetos / Buckets / 11 noves de durabilidade",
+        tip: "S3 guarda objetos soltos via web; EBS é disco rígido em blocos conectado a uma instância EC2."
+      },
+      {
+        id: 52, cat: "stor",
+        desc: "Classe de armazenamento do S3 para dados acessados com pouca frequência (infrequentes), mas que ainda exigem recuperação imediata em milissegundos quando solicitados.",
+        answer: "S3 Standard-IA", distractor: "S3 Glacier Deep Archive",
+        keyword: "Acesso infrequente, resgate imediato",
+        tip: "Standard-IA entrega na hora quando pedido; Glacier Deep Archive demora de 12 a 48 horas."
+      },
+      {
+        id: 53, cat: "stor",
+        desc: "Classe de armazenamento para acesso infrequente que guarda os dados em apenas uma única Zona de Disponibilidade (20% mais barata), ideal para dados secundários facilmente recriáveis.",
+        answer: "S3 One Zone-IA", distractor: "S3 Standard-IA",
+        keyword: "1 única AZ / Dados recriáveis",
+        tip: "One Zone-IA fica em 1 AZ (menor resiliência); Standard-IA replica em no mínimo 3 AZs."
+      },
+      {
+        id: 54, cat: "stor",
+        desc: "Classe de armazenamento do S3 que monitora e move objetos automaticamente entre camadas frequentes e infrequentes conforme o uso real muda, ideal para padrões desconhecidos.",
+        answer: "S3 Intelligent-Tiering", distractor: "S3 Lifecycle",
+        keyword: "Padrão de acesso desconhecido ou variável",
+        tip: "Intelligent-Tiering ajusta sozinho sem saber quando o uso muda; Lifecycle segue dias fixos."
+      },
+      {
+        id: 55, cat: "stor",
+        desc: "Classe de arquivamento a frio mais barata para dados acessados cerca de uma vez por trimestre, mas que precisam ser recuperados instantaneamente em milissegundos.",
+        answer: "S3 Glacier Instant Retrieval", distractor: "S3 Glacier Flexible Retrieval",
+        keyword: "Arquivamento com resgate instantâneo",
+        tip: "Instant Retrieval abre em milissegundos; Flexible Retrieval leva de minutos a 5 horas."
+      },
+      {
+        id: 56, cat: "stor",
+        desc: "Classe de arquivamento para backups acessados 1 a 2 vezes por ano, com custo mínimo e opções de recuperação de 1 a 5 minutos (acelerada) ou 3 a 5 horas (padrão).",
+        answer: "S3 Glacier Flexible Retrieval", distractor: "S3 Glacier Deep Archive",
+        keyword: "Arquivo / Recuperação em 3 a 5 horas",
+        tip: "Flexible Retrieval entrega em minutos ou poucas horas; Deep Archive leva 12 a 48 horas."
+      },
+      {
+        id: 57, cat: "stor",
+        desc: "Classe de armazenamento de menor custo absoluto de toda a AWS, feita para retenção obrigatória por 7 a 10 anos onde esperar de 12 a 48 horas pela recuperação é aceitável.",
+        answer: "S3 Glacier Deep Archive", distractor: "S3 Standard-IA",
+        keyword: "Menor custo da AWS / 12 a 48 horas",
+        tip: "Deep Archive é o cofre mais barato e lento para resgate; Standard-IA é para uso rápido."
+      },
+      {
+        id: 58, cat: "stor",
+        desc: "Recurso do Amazon S3 que guarda múltiplas gerações do mesmo arquivo no bucket, permitindo restaurar objetos após uma exclusão ou substituição acidental.",
+        answer: "S3 Versioning", distractor: "S3 Lifecycle",
+        keyword: "Proteção contra exclusão acidental",
+        tip: "Versioning preserva versões antigas contra erro humano; Lifecycle move ou apaga por idade."
+      },
+      {
+        id: 59, cat: "stor",
+        desc: "Recurso do S3 baseado no modelo WORM (Write Once, Read Many) que, no modo Compliance, impede que qualquer usuário — até mesmo o root — apague ou altere arquivos durante a retenção.",
+        answer: "S3 Object Lock", distractor: "S3 Versioning",
+        keyword: "WORM / Imutável (Compliance)",
+        tip: "Object Lock impede exclusão por lei/compliance até o prazo; Versioning ainda pode ser excluído."
+      },
+      {
+        id: 60, cat: "stor",
+        desc: "Recurso do S3 que automatiza regras de transição de arquivos para classes mais baratas (como Glacier após 90 dias) ou expiração automática após um prazo definido.",
+        answer: "S3 Lifecycle", distractor: "S3 Versioning",
+        keyword: "Mover ou expirar objetos por idade",
+        tip: "Lifecycle automatiza mudanças de camada com o tempo; Versioning guarda versões anteriores."
+      },
+      {
+        id: 61, cat: "stor",
+        desc: "Recurso do Amazon S3 que usa os Locais de Borda (Edge Locations) e a rede backbone privada da AWS para acelerar uploads globais de usuários distantes até o bucket.",
+        answer: "S3 Transfer Acceleration", distractor: "S3 Cross-Region Replication (CRR)",
+        keyword: "Upload rápido global via Edge Locations",
+        tip: "Transfer Acceleration acelera envio do usuário ao S3; CRR copia de um bucket a outro."
+      },
+      {
+        id: 62, cat: "stor",
+        desc: "Recurso que copia automaticamente objetos gravados em um bucket S3 de uma Região da AWS para outro bucket em uma Região diferente para conformidade ou desastres.",
+        answer: "S3 Cross-Region Replication (CRR)", distractor: "S3 Transfer Acceleration",
+        keyword: "Cópia automática entre Regiões",
+        tip: "CRR replica dados entre Regiões distintas; Transfer Acceleration acelera uploads."
+      },
+      {
+        id: 63, cat: "stor",
+        desc: "Armazenamento em nível de blocos persistente (como um HD/SSD virtual) acoplado a uma instância EC2 na mesma AZ, mantendo os dados salvos após parada ou reinicialização.",
+        answer: "Amazon EBS", distractor: "Amazon EFS",
+        keyword: "Armazenamento em bloco / 1 instância EC2",
+        tip: "EBS é um disco virtual em blocos para 1 EC2; EFS é pasta de rede compartilhada por várias."
+      },
+      {
+        id: 64, cat: "stor",
+        desc: "Armazenamento em bloco temporário (efêmero) fisicamente acoplado ao servidor hospedeiro da instância EC2, oferecendo IOPS extremos mas perdendo tudo se a máquina parar.",
+        answer: "Amazon EC2 Instance Store", distractor: "Amazon EBS",
+        keyword: "Efêmero / Temporário / Alta velocidade",
+        tip: "Instance Store perde dados se a instância parar ou falhar; EBS mantém os dados persistentes."
+      },
+      {
+        id: 65, cat: "stor",
+        desc: "Sistema de arquivos elástico em rede (protocolo NFS) sem servidor que pode ser montado e compartilhado simultaneamente por dezenas ou centenas de instâncias EC2 Linux.",
+        answer: "Amazon EFS", distractor: "Amazon EBS",
+        keyword: "NFS compartilhado por várias Linux",
+        tip: "EFS compartilha arquivos entre várias instâncias Linux; EBS conecta-se a uma instância por vez."
+      },
+      {
+        id: 66, cat: "stor",
+        desc: "Família de sistemas de arquivos gerenciados de alta performance para cargas específicas, como servidores de arquivos Windows nativos (SMB/Active Directory) ou Lustre para HPC.",
+        answer: "Amazon FSx", distractor: "Amazon EFS",
+        keyword: "Windows File Server (SMB) / Lustre",
+        tip: "FSx entrega sistemas nativos Windows (SMB) ou Lustre; EFS usa protocolo NFS para Linux."
+      },
+      {
+        id: 67, cat: "stor",
+        desc: "Serviço centralizado para definir, agendar e auditar políticas automatizadas de backup e retenção em múltiplos serviços da AWS (EBS, RDS, DynamoDB, EFS) em um único lugar.",
+        answer: "AWS Backup", distractor: "AWS Storage Gateway",
+        keyword: "Políticas centralizadas de backup",
+        tip: "AWS Backup gerencia rotinas e planos de backup na nuvem; Storage Gateway integra disco local."
+      },
+      {
+        id: 68, cat: "stor",
+        desc: "Serviço híbrido de armazenamento que conecta servidores locais (on-premises) ao armazenamento em nuvem da AWS usando gateways virtuais de Arquivos, Volumes ou Fitas (VTL).",
+        answer: "AWS Storage Gateway", distractor: "AWS DataSync",
+        keyword: "Ponte híbrida local + nuvem",
+        tip: "Storage Gateway cria ponte contínua híbrida (Cache/Fita/Arquivo); DataSync migra lotes em rede."
+      },
+      {
+        id: 69, cat: "stor",
+        desc: "Serviço online de transferência automatizada que move e sincroniza grandes quantidades de arquivos pela rede entre servidores locais (NFS/SMB) e a AWS (S3, EFS, FSx).",
+        answer: "AWS DataSync", distractor: "AWS Snow Family",
+        keyword: "Transferência automatizada pela rede",
+        tip: "DataSync usa conexão de rede para mover dados; Snow Family usa dispositivos físicos pelo correio."
+      },
+      {
+        id: 70, cat: "stor",
+        desc: "Dispositivos físicos resistentes (Snowcone, Snowball Edge) enviados fisicamente para transferir terabytes ou petabytes quando a internet local é muito lenta ou inexistente.",
+        answer: "AWS Snow Family", distractor: "AWS DataSync",
+        keyword: "Dispositivos físicos / Sem internet",
+        tip: "Snow Family move dados em maletas físicas offline; DataSync transfere online pela rede."
+      },
+
+      // REDES E ENTREGA (13)
+      {
+        id: 71, cat: "net",
+        desc: "Rede virtual logicamente isolada na AWS onde você define sua própria faixa de endereços IP (CIDR), cria sub-redes e controla rotas e firewalls de seus recursos.",
+        answer: "Amazon VPC", distractor: "Amazon Route 53",
+        keyword: "Rede virtual isolada / Subnets e IPs",
+        tip: "VPC é sua rede privada virtual na AWS; Route 53 é o serviço de nomes DNS."
+      },
+      {
+        id: 72, cat: "net",
+        desc: "Segmento de rede dentro de uma única Zona de Disponibilidade cuja Tabela de Rotas possui uma rota direta (0.0.0.0/0) apontando para um Internet Gateway.",
+        answer: "Subnet Pública", distractor: "Subnet Privada",
+        keyword: "Rota 0.0.0.0/0 para Internet Gateway",
+        tip: "A rota direta para o Internet Gateway define a Subnet Pública; sem ela, a subnet é Privada."
+      },
+      {
+        id: 73, cat: "net",
+        desc: "Componente anexado à VPC que permite comunicação bidirecional direta com a Internet pública para recursos com IP público em sub-redes públicas (1 por VPC).",
+        answer: "Internet Gateway (IGW)", distractor: "NAT Gateway",
+        keyword: "Comunicação bidirecional com Internet",
+        tip: "IGW permite entrada e saída pública na subnet pública; NAT só permite saída de subnet privada."
+      },
+      {
+        id: 74, cat: "net",
+        desc: "Recurso colocado na sub-rede pública para que instâncias em sub-redes privadas baixem atualizações da Internet (saída), bloqueando qualquer conexão iniciada de fora para dentro.",
+        answer: "NAT Gateway", distractor: "Internet Gateway (IGW)",
+        keyword: "Saída de rede privada / Outbound-only",
+        tip: "NAT Gateway deixa servidores privados saírem sem receber invasões; IGW é entrada/saída pública."
+      },
+      {
+        id: 75, cat: "net",
+        desc: "Recurso que permite que instâncias em uma sub-rede privada acessem serviços da AWS (como S3 ou DynamoDB via Gateway Endpoint gratuito) sem passar pela Internet pública.",
+        answer: "VPC Endpoint / PrivateLink", distractor: "NAT Gateway",
+        keyword: "Acesso privado sem Internet nem NAT",
+        tip: "VPC Endpoint mantém tráfego 100% dentro da rede privada da AWS; NAT passa pela Internet."
+      },
+      {
+        id: 76, cat: "net",
+        desc: "Conexão direta ponto a ponto entre duas VPCs (na mesma Região ou entre Regiões diferentes) permitindo troca de tráfego por endereços IP privados sem roteamento transitivo.",
+        answer: "VPC Peering", distractor: "AWS Transit Gateway",
+        keyword: "Conectar 2 VPCs diretamente",
+        tip: "VPC Peering liga duas VPCs 1 a 1 sem transitividade; Transit Gateway liga dezenas como hub."
+      },
+      {
+        id: 77, cat: "net",
+        desc: "Roteador virtual central em topologia estrela (hub-and-spoke) criado para interconectar centenas ou milhares de VPCs e redes locais de forma simples e centralizada.",
+        answer: "AWS Transit Gateway", distractor: "VPC Peering",
+        keyword: "Hub central / Múltiplas VPCs em estrela",
+        tip: "Transit Gateway simplifica muitas VPCs com um hub central; Peering liga apenas pares 1 a 1."
+      },
+      {
+        id: 78, cat: "net",
+        desc: "Conexão híbrida rápida de configurar e econômica que cria um túnel criptografado IPsec entre o data center da empresa e a VPC trafegando pela Internet pública.",
+        answer: "AWS Site-to-Site VPN", distractor: "AWS Direct Connect",
+        keyword: "Túnel criptografado via Internet pública",
+        tip: "VPN usa a Internet pública com criptografia IPsec; Direct Connect usa link físico dedicado."
+      },
+      {
+        id: 79, cat: "net",
+        desc: "Conexão física de rede dedicada de fibra entre o data center do cliente e a AWS, sem passar pela Internet pública, garantindo largura de banda consistente e baixa latência.",
+        answer: "AWS Direct Connect", distractor: "AWS Site-to-Site VPN",
+        keyword: "Link físico dedicado / Sem Internet pública",
+        tip: "Direct Connect é cabo dedicado privado com banda fixa; Site-to-Site VPN passa pela Internet."
+      },
+      {
+        id: 80, cat: "net",
+        desc: "Serviço de Sistema de Nomes de Domínio (DNS) altamente disponível que registra domínios, traduz nomes web em IPs e faz roteamento inteligente com verificações de saúde.",
+        answer: "Amazon Route 53", distractor: "Amazon CloudFront",
+        keyword: "DNS / Registro de domínios / Roteamento",
+        tip: "Route 53 traduz nomes DNS e roteia domínios; CloudFront faz cache de conteúdo em bordas."
+      },
+      {
+        id: 81, cat: "net",
+        desc: "Rede de Entrega de Conteúdo (CDN) que armazena sites, imagens e vídeos em cache em centenas de Edge Locations pelo mundo para entregar conteúdo com menor latência.",
+        answer: "Amazon CloudFront", distractor: "AWS Global Accelerator",
+        keyword: "CDN / Cache em Edge Locations",
+        tip: "CloudFront faz cache de arquivos nas bordas; Global Accelerator apenas otimiza rotas TCP/UDP."
+      },
+      {
+        id: 82, cat: "net",
+        desc: "Serviço de rede que fornece dois endereços IP estáticos Anycast globais e direciona tráfego TCP/UDP pela rede privada da AWS para otimizar rotas sem fazer cache.",
+        answer: "AWS Global Accelerator", distractor: "Amazon CloudFront",
+        keyword: "IPs estáticos Anycast / Sem cache",
+        tip: "Global Accelerator melhora rede global com IPs estáticos; CloudFront é CDN com cache."
+      },
+      {
+        id: 83, cat: "net",
+        desc: "Serviço totalmente gerenciado para criar, publicar, proteger e gerenciar APIs REST e WebSocket em qualquer escala, funcionando como porta de entrada para o AWS Lambda.",
+        answer: "Amazon API Gateway", distractor: "Elastic Load Balancing (ELB)",
+        keyword: "Publicar e proteger APIs / Porta do Lambda",
+        tip: "API Gateway gerencia endpoints REST/WebSocket e autorizações; ELB balanceia tráfego de rede."
+      },
+
+      // ANALYTICS, MENSAGERIA E DEVOPS (18)
+      {
+        id: 84, cat: "ana",
+        desc: "Serviço de consultas interativas sem servidor (serverless) que permite rodar SQL padrão diretamente sobre arquivos CSV, JSON ou Parquet armazenados no Amazon S3.",
+        answer: "Amazon Athena", distractor: "Amazon Redshift",
+        keyword: "SQL serverless direto no S3",
+        tip: "Athena consulta arquivos no S3 sem servidor; Redshift precisa carregar dados em Data Warehouse."
+      },
+      {
+        id: 85, cat: "ana",
+        desc: "Serviço de ETL (Extrair, Transformar e Carregar) serverless e catálogo centralizado de metadados usado para limpar, estruturar e preparar dados antes da análise.",
+        answer: "AWS Glue", distractor: "Amazon Athena",
+        keyword: "ETL / Catálogo e limpeza de dados",
+        tip: "Glue prepara e transforma dados (ETL); Athena apenas executa consultas SQL prontas no S3."
+      },
+      {
+        id: 86, cat: "ana",
+        desc: "Serviço de Business Intelligence (BI) em nuvem sem servidor que cria gráficos, painéis visuais interativos e responde perguntas de negócios em linguagem natural.",
+        answer: "Amazon QuickSight", distractor: "Amazon Athena",
+        keyword: "BI / Dashboards visuais e gráficos",
+        tip: "QuickSight constrói painéis gráficos para diretoria; Athena escreve e roda SQL em arquivos."
+      },
+      {
+        id: 87, cat: "ana",
+        desc: "Plataforma para ingerir, processar e analisar fluxos contínuos de dados e vídeos em tempo real (streaming), como cliques em sites ou dados constantes de sensores IoT.",
+        answer: "Amazon Kinesis", distractor: "Amazon SQS",
+        keyword: "Streaming de dados em tempo real",
+        tip: "Kinesis processa fluxos contínuos em tempo real; SQS guarda mensagens em fila para desacoplar."
+      },
+      {
+        id: 88, cat: "ana",
+        desc: "Plataforma gerenciada de Big Data em nuvem que facilita executar frameworks de código aberto como Apache Spark, Apache Hadoop e Presto em clusters escaláveis.",
+        answer: "Amazon EMR", distractor: "AWS Glue",
+        keyword: "Big Data / Apache Spark e Hadoop",
+        tip: "EMR gerencia clusters completos de Spark/Hadoop; Glue faz tarefas ETL serverless."
+      },
+      {
+        id: 89, cat: "ana",
+        desc: "Serviço gerenciado para busca de texto completo em alta velocidade, análise interativa de logs e observabilidade usando OpenSearch Dashboards (sucessor do Elasticsearch).",
+        answer: "Amazon OpenSearch Service", distractor: "Amazon CloudWatch",
+        keyword: "Busca textual e análise de logs",
+        tip: "OpenSearch faz motores de busca e dashboards de logs; CloudWatch coleta métricas e alarmes."
+      },
+      {
+        id: 90, cat: "ana",
+        desc: "Serviço totalmente gerenciado que facilita construir e executar aplicativos que usam clusters Apache Kafka de código aberto para streaming distribuído de eventos.",
+        answer: "Amazon MSK", distractor: "Amazon MQ",
+        keyword: "Apache Kafka gerenciado",
+        tip: "MSK roda Apache Kafka gerenciado; Amazon MQ roda corretores ActiveMQ e RabbitMQ."
+      },
+      {
+        id: 91, cat: "ana",
+        desc: "Serviço de fila de mensagens (queue) totalmente gerenciado usado para desacoplar microsserviços no modelo pull, garantindo que nenhum pedido se perca se um serviço ficar lento.",
+        answer: "Amazon SQS", distractor: "Amazon SNS",
+        keyword: "Fila de mensagens / Desacoplar (Pull)",
+        tip: "SQS enfileira mensagens para serem puxadas no ritmo do consumidor; SNS empurra notificações."
+      },
+      {
+        id: 92, cat: "ana",
+        desc: "Serviço de mensageria no modelo publicação/assinatura (Pub/Sub) que envia notificações push instantâneas (fan-out) por SMS, e-mail, HTTP ou filas para vários assinantes.",
+        answer: "Amazon SNS", distractor: "Amazon SQS",
+        keyword: "Pub/Sub / Notificações push (SMS/E-mail)",
+        tip: "SNS dispara alertas imediatos para múltiplos assinantes; SQS guarda tarefas numa fila."
+      },
+      {
+        id: 93, cat: "ana",
+        desc: "Barramento de eventos serverless (event bus) que conecta aplicações e serviços AWS usando regras de eventos em tempo real vindos da AWS, apps próprios ou parceiros SaaS.",
+        answer: "Amazon EventBridge", distractor: "AWS Step Functions",
+        keyword: "Barramento de eventos e regras SaaS",
+        tip: "EventBridge roteia eventos por regras; Step Functions coordena sequências de passos visuais."
+      },
+      {
+        id: 94, cat: "ana",
+        desc: "Serviço visual baseado em máquinas de estado (state machines) que orquestra múltiplos microsserviços e funções Lambda em sequência com repetição automática e tratamento de erros.",
+        answer: "AWS Step Functions", distractor: "Amazon EventBridge",
+        keyword: "Orquestra workflows / Máquinas de estado",
+        tip: "Step Functions coordena um fluxo passo a passo; EventBridge apenas dispara regras por eventos."
+      },
+      {
+        id: 95, cat: "ana",
+        desc: "Serviço de agente de mensagens gerenciado para migrar aplicações legadas que já dependem de protocolos tradicionais como Apache ActiveMQ ou RabbitMQ sem reescrever o código.",
+        answer: "Amazon MQ", distractor: "Amazon SQS",
+        keyword: "ActiveMQ / RabbitMQ sem reescrever código",
+        tip: "Amazon MQ mantém protocolos legados ActiveMQ/RabbitMQ; SQS é o serviço nativo moderno AWS."
+      },
+      {
+        id: 96, cat: "ana",
+        desc: "Serviço gerenciado de controle de versão que hospeda repositórios Git privados e seguros diretamente na AWS com permissões controladas pelo IAM.",
+        answer: "AWS CodeCommit", distractor: "AWS CodeDeploy",
+        keyword: "Repositório Git privado na AWS",
+        tip: "CodeCommit armazena o código-fonte Git; CodeDeploy instala a aplicação nos servidores."
+      },
+      {
+        id: 97, cat: "ana",
+        desc: "Serviço de integração contínua totalmente gerenciado que compila o código-fonte, executa testes automatizados e gera os pacotes prontos para implantação sem gerenciar servidores de build.",
+        answer: "AWS CodeBuild", distractor: "AWS CodeDeploy",
+        keyword: "Compilar código e rodar testes",
+        tip: "CodeBuild compila e testa o projeto; CodeDeploy faz a entrega do pacote no servidor."
+      },
+      {
+        id: 98, cat: "ana",
+        desc: "Serviço que automatiza a implantação e atualização do código da aplicação (sem tempo de inatividade) em instâncias EC2, contêineres ECS, Lambda ou servidores locais.",
+        answer: "AWS CodeDeploy", distractor: "AWS CloudFormation",
+        keyword: "Implantar código da aplicação em servidores",
+        tip: "CodeDeploy atualiza o software/código nos servidores; CloudFormation cria a infraestrutura."
+      },
+      {
+        id: 99, cat: "ana",
+        desc: "Serviço de entrega contínua que automatiza e orquestra toda a esteira de CI/CD de ponta a ponta, conectando etapas de origem, build, testes e implantação.",
+        answer: "AWS CodePipeline", distractor: "AWS CodeBuild",
+        keyword: "Orquestra toda a esteira CI/CD",
+        tip: "CodePipeline gerencia o fluxo todo (Commit → Build → Deploy); CodeBuild é apenas a etapa de build."
+      },
+      {
+        id: 100, cat: "ana",
+        desc: "Ferramentas executadas diretamente pelo navegador web que oferecem um editor de código completo na nuvem (IDE) ou um terminal de linha de comando pré-autenticado com a AWS CLI.",
+        answer: "AWS Cloud9 / CloudShell", distractor: "AWS CodeCommit",
+        keyword: "IDE e terminal shell no navegador",
+        tip: "Cloud9/CloudShell dão ambiente de edição/CLI direto no browser; CodeCommit é repositório Git."
+      },
+      {
+        id: 101, cat: "ana",
+        desc: "Serviço de rastreamento distribuído (tracing) que mapeia o caminho das requisições entre microsserviços de ponta a ponta para descobrir exatamente onde há gargalos e erros.",
+        answer: "AWS X-Ray", distractor: "Amazon CloudWatch",
+        keyword: "Rastreamento distribuído / Gargalos em APIs",
+        tip: "X-Ray rastreia o caminho de cada requisição entre serviços; CloudWatch coleta métricas e logs."
+      },
+
+      // INTELIGÊNCIA ARTIFICIAL E ML (11)
+      {
+        id: 102, cat: "ai",
+        desc: "Serviço totalmente gerenciado (serverless) para construir aplicações de IA Generativa utilizando Modelos Fundacionais (FMs/LLMs) prontos via API sem gerenciar infraestrutura.",
+        answer: "Amazon Bedrock", distractor: "Amazon SageMaker AI",
+        keyword: "IA Generativa / Modelos Fundacionais (LLMs)",
+        tip: "Bedrock entrega Modelos Fundacionais prontos para IA Generativa; SageMaker treina modelos próprios."
+      },
+      {
+        id: 103, cat: "ai",
+        desc: "Plataforma completa voltada para cientistas de dados e desenvolvedores construírem, treinarem e implantarem seus próprios modelos de Machine Learning em escala.",
+        answer: "Amazon SageMaker AI", distractor: "Amazon Bedrock",
+        keyword: "Criar, treinar e implantar modelos ML",
+        tip: "SageMaker cobre todo o ciclo de Machine Learning próprio; Bedrock consome LLMs prontos via API."
+      },
+      {
+        id: 104, cat: "ai",
+        desc: "Serviço de visão computacional pré-treinado que analisa imagens e vídeos para identificar objetos, cenas, textos, celebridades, fazer reconhecimento facial e moderar conteúdo.",
+        answer: "Amazon Rekognition", distractor: "Amazon Textract",
+        keyword: "Análise de imagens, vídeos e rostos",
+        tip: "Rekognition analisa imagens/vídeos e rostos; Textract lê formulários e tabelas de PDFs."
+      },
+      {
+        id: 105, cat: "ai",
+        desc: "Serviço de OCR inteligente com Machine Learning que extrai automaticamente texto impresso, escrita à mão, tabelas e campos estruturados de documentos e formulários digitalizados.",
+        answer: "Amazon Textract", distractor: "Amazon Comprehend",
+        keyword: "Extrair texto e tabelas de documentos/PDF",
+        tip: "Textract extrai texto de documentos escaneados; Comprehend entende o sentimento do texto."
+      },
+      {
+        id: 106, cat: "ai",
+        desc: "Serviço de Processamento de Linguagem Natural (PLN) que analisa textos para descobrir sentimentos (positivo, negativo, neutro), idiomas, entidades e principais tópicos.",
+        answer: "Amazon Comprehend", distractor: "Amazon Translate",
+        keyword: "PLN / Análise de sentimentos em textos",
+        tip: "Comprehend analisa o sentimento/sentido de um texto; Translate apenas traduz para outro idioma."
+      },
+      {
+        id: 107, cat: "ai",
+        desc: "Serviço de reconhecimento automático de fala (Speech-to-Text) que converte arquivos de áudio ou chamadas gravadas de atendimento ao cliente em texto escrito preciso.",
+        answer: "Amazon Transcribe", distractor: "Amazon Polly",
+        keyword: "Áudio para texto (Speech-to-Text)",
+        tip: "Transcribe transcreve voz em texto; Polly faz o contrário (transforma texto em áudio)."
+      },
+      {
+        id: 108, cat: "ai",
+        desc: "Serviço de conversão de texto em fala realista (Text-to-Speech) que transforma texto escrito em áudio falado com vozes naturais em dezenas de idiomas.",
+        answer: "Amazon Polly", distractor: "Amazon Transcribe",
+        keyword: "Texto para fala realista (Text-to-Speech)",
+        tip: "Polly dá voz ao texto (Text-to-Speech); Transcribe escreve o que foi falado (Speech-to-Text)."
+      },
+      {
+        id: 109, cat: "ai",
+        desc: "Serviço de tradução automática neural que traduz textos entre dezenas de idiomas em alta velocidade e com grande precisão para sites e chats globais.",
+        answer: "Amazon Translate", distractor: "Amazon Comprehend",
+        keyword: "Tradução automática de idiomas",
+        tip: "Translate traduz textos entre línguas; Comprehend extrai sentimentos e entidades do texto."
+      },
+      {
+        id: 110, cat: "ai",
+        desc: "Serviço para construir interfaces conversacionais (chatbots) por voz e texto utilizando o mesmo aprendizado profundo que alimenta a assistente Alexa.",
+        answer: "Amazon Lex", distractor: "Amazon Polly",
+        keyword: "Chatbots conversacionais / Tecnologia Alexa",
+        tip: "Lex cria chatbots interativos que entendem intenções; Polly apenas lê textos em voz alta."
+      },
+      {
+        id: 111, cat: "ai",
+        desc: "Mecanismo de busca inteligente empresarial com Machine Learning para pesquisar documentos internos espalhados em repositórios como SharePoint e S3 usando linguagem natural.",
+        answer: "Amazon Kendra", distractor: "Amazon Personalize",
+        keyword: "Busca inteligente empresarial interna",
+        tip: "Kendra é buscador inteligente interno da empresa; Personalize sugere produtos para clientes."
+      },
+      {
+        id: 112, cat: "ai",
+        desc: "Serviço gerenciado que usa a mesma tecnologia da Amazon.com para criar recomendações personalizadas de produtos e conteúdo em tempo real para usuários de e-commerce.",
+        answer: "Amazon Personalize", distractor: "Amazon Kendra",
+        keyword: "Recomendações personalizadas de produtos",
+        tip: "Personalize recomenda itens para clientes comprarem; Kendra pesquisa documentos corporativos."
+      },
+
+      // OPERAÇÕES, MIGRAÇÃO E CUSTOS (20)
+      {
+        id: 113, cat: "ops",
+        desc: "Serviço de monitoramento e observabilidade que coleta métricas em tempo real (CPU, disco, rede), armazena logs de aplicações e dispara alarmes para acionar Auto Scaling.",
+        answer: "Amazon CloudWatch", distractor: "AWS CloudTrail",
+        keyword: "Métricas de desempenho, logs e alarmes",
+        tip: "CloudWatch monitora saúde e desempenho em tempo real; CloudTrail registra auditoria de APIs."
+      },
+      {
+        id: 114, cat: "ops",
+        desc: "Serviço de Infraestrutura como Código (IaC) que permite criar, replicar e gerenciar pilhas (Stacks) inteiras de recursos AWS em várias regiões usando modelos JSON ou YAML.",
+        answer: "AWS CloudFormation", distractor: "AWS Elastic Beanstalk",
+        keyword: "Infraestrutura como Código (JSON/YAML)",
+        tip: "CloudFormation automatiza qualquer infra via JSON/YAML; Beanstalk foca no deploy de apps."
+      },
+      {
+        id: 115, cat: "ops",
+        desc: "Central operacional que permite visualizar inventário, aplicar patches de atualização em lote no sistema operacional (Patch Manager) e executar comandos em EC2 e servidores locais.",
+        answer: "AWS Systems Manager", distractor: "AWS Config",
+        keyword: "Patches em lote e operação de servidores",
+        tip: "Systems Manager executa ações e aplica patches em servidores; Config audita alterações de config."
+      },
+      {
+        id: 116, cat: "ops",
+        desc: "Serviço que automatiza a criação de uma Landing Zone multi-conta segura seguindo as melhores práticas da AWS, aplicando guardrails preventivos e detectivos desde o início.",
+        answer: "AWS Control Tower", distractor: "AWS Organizations",
+        keyword: "Landing Zone automatizada com guardrails",
+        tip: "Control Tower configura todo o ambiente inicial (Landing Zone) usando Organizations por baixo."
+      },
+      {
+        id: 117, cat: "ops",
+        desc: "Portal interno onde a equipe de TI publica um catálogo controlado de modelos e produtos de infraestrutura pré-aprovados pela governança para os funcionários implantarem.",
+        answer: "AWS Service Catalog", distractor: "AWS Marketplace",
+        keyword: "Catálogo interno de produtos aprovados",
+        tip: "Service Catalog oferece modelos aprovados internamente; Marketplace é a loja de terceiros."
+      },
+      {
+        id: 118, cat: "ops",
+        desc: "Consultor automatizado que inspeciona a conta e recomenda melhorias em 5 categorias (Custos, Segurança, Performance, Tolerância a Falhas e Limites), alertando sobre portas abertas.",
+        answer: "AWS Trusted Advisor", distractor: "AWS Health Dashboard",
+        keyword: "Recomendações em 5 pilares / Portas abertas",
+        tip: "Trusted Advisor sugere boas práticas na sua conta; Health Dashboard avisa se a AWS caiu."
+      },
+      {
+        id: 119, cat: "ops",
+        desc: "Painel que informa o status operacional global dos serviços da AWS e envia alertas personalizados quando interrupções ou manutenções programadas afetam seus recursos.",
+        answer: "AWS Health Dashboard", distractor: "Amazon CloudWatch",
+        keyword: "Status da AWS / Manutenções programadas",
+        tip: "Health Dashboard mostra a saúde dos serviços da AWS; CloudWatch monitora seus recursos."
+      },
+      {
+        id: 120, cat: "ops",
+        desc: "Ferramenta gratuita no console onde arquitetos respondem a questionários para revisar suas arquiteturas contra os 6 pilares oficiais do framework de boas práticas da AWS.",
+        answer: "AWS Well-Architected Tool", distractor: "AWS Trusted Advisor",
+        keyword: "Revisão de arquitetura pelos 6 pilares",
+        tip: "Well-Architected Tool faz revisão guiada por perguntas; Trusted Advisor checa recursos ao vivo."
+      },
+      {
+        id: 121, cat: "ops",
+        desc: "Painel centralizado único para rastrear e acompanhar o andamento de migrações de servidores e bancos de dados executadas por diferentes ferramentas da AWS e parceiros.",
+        answer: "AWS Migration Hub", distractor: "AWS Application Discovery Service",
+        keyword: "Painel central de acompanhamento de migração",
+        tip: "Migration Hub acompanha o progresso geral; Application Discovery faz o inventário inicial local."
+      },
+      {
+        id: 122, cat: "ops",
+        desc: "Principal serviço para migrar servidores físicos e máquinas virtuais inteiras (VMware/Hyper-V) do ambiente local para o Amazon EC2 seguindo a estratégia Rehost (Lift-and-Shift).",
+        answer: "AWS Application Migration Service (MGN)", distractor: "AWS Database Migration Service (DMS)",
+        keyword: "Migrar servidores inteiros (Lift-and-Shift)",
+        tip: "MGN migra servidores e sistemas inteiros para EC2; DMS migra exclusivamente bancos de dados."
+      },
+      {
+        id: 123, cat: "ops",
+        desc: "Serviço especializado em migrar e replicar bancos de dados locais para a AWS com tempo de inatividade quase zero (near-zero downtime), mantendo o banco de origem ativo.",
+        answer: "AWS Database Migration Service (DMS)", distractor: "AWS Application Migration Service (MGN)",
+        keyword: "Migrar bancos / Quase zero downtime",
+        tip: "DMS migra bancos de dados com replicação contínua; MGN migra servidores completos."
+      },
+      {
+        id: 124, cat: "ops",
+        desc: "Serviço que coleta dados de inventário, configuração e uso de servidores locais (on-premises) e suas dependências de rede para planejar a migração para a nuvem.",
+        answer: "AWS Application Discovery Service", distractor: "AWS Migration Hub",
+        keyword: "Inventário e dependências antes de migrar",
+        tip: "Application Discovery levanta dados locais para planejar; Migration Hub acompanha a execução."
+      },
+      {
+        id: 125, cat: "ops",
+        desc: "Ferramenta web pública e gratuita usada para simular e estimar quanto custará mensalmente uma arquitetura na AWS ANTES mesmo de criar recursos ou abrir uma conta.",
+        answer: "AWS Pricing Calculator", distractor: "AWS Cost Explorer",
+        keyword: "Estimar custos ANTES de criar",
+        tip: "Pricing Calculator estima projetos futuros antes de criar; Cost Explorer analisa o que já gastou."
+      },
+      {
+        id: 126, cat: "ops",
+        desc: "Ferramenta visual cheia de gráficos no console para analisar os gastos históricos dos últimos 12 meses, filtrar por tags e ver previsões futuras (forecast) de consumo.",
+        answer: "AWS Cost Explorer", distractor: "AWS Budgets",
+        keyword: "Gráficos históricos e previsão (forecast)",
+        tip: "Cost Explorer analisa tendências em gráficos; Budgets define metas fixas para disparar alertas."
+      },
+      {
+        id: 127, cat: "ops",
+        desc: "Ferramenta para definir limites financeiros (tetos de orçamento) e disparar alertas imediatos por e-mail/SMS quando o gasto real ou projetado ultrapassar o valor definido.",
+        answer: "AWS Budgets", distractor: "AWS Cost Explorer",
+        keyword: "Definir tetos e enviar alertas por e-mail",
+        tip: "Budgets avisa quando passa do teto escolhido; Cost Explorer mostra gráficos para análise."
+      },
+      {
+        id: 128, cat: "ops",
+        desc: "O relatório financeiro bruto mais detalhado e granular disponível na AWS, entregue periodicamente em arquivos CSV/Parquet dentro de um bucket Amazon S3.",
+        answer: "AWS Cost and Usage Report (CUR)", distractor: "AWS Cost Explorer",
+        keyword: "Relatório mais detalhado salvo no S3",
+        tip: "CUR gera arquivos brutos detalhados hora a hora no S3; Cost Explorer exibe gráficos prontos."
+      },
+      {
+        id: 129, cat: "ops",
+        desc: "Serviço que utiliza Machine Learning para analisar métricas do CloudWatch e recomendar mudanças exatas de tamanho (rightsizing) em instâncias EC2, EBS e Lambda.",
+        answer: "AWS Compute Optimizer", distractor: "AWS Cost Optimization Hub",
+        keyword: "Rightsizing via ML (EC2, EBS, Lambda)",
+        tip: "Compute Optimizer foca em dimensionamento via ML; Cost Optimization Hub consolida várias dicas."
+      },
+      {
+        id: 130, cat: "ops",
+        desc: "Painel unificado que consolida, deduplica e prioriza recomendações de economia de custos de toda a organização (incluindo Compute Optimizer e planos de economia).",
+        answer: "AWS Cost Optimization Hub", distractor: "AWS Pricing Calculator",
+        keyword: "Consolida oportunidades de economia",
+        tip: "Cost Optimization Hub reúne todas as dicas de economia; Pricing Calculator simula novos custos."
+      },
+      {
+        id: 131, cat: "ops",
+        desc: "Loja digital pública onde clientes pesquisam, testam e assinam softwares, firewalls e AMIs criadas por fornecedores independentes (terceiros), pagando na fatura da AWS.",
+        answer: "AWS Marketplace", distractor: "AWS Service Catalog",
+        keyword: "Softwares de terceiros na fatura AWS",
+        tip: "Marketplace vende produtos de terceiros; Service Catalog lista produtos internos da sua TI."
+      },
+      {
+        id: 132, cat: "ops",
+        desc: "Serviço de gerenciamento financeiro que permite personalizar visões de faturamento, ratear descontos e aplicar regras de cobrança próprias para grupos de contas secundárias.",
+        answer: "AWS Billing Conductor", distractor: "AWS Organizations",
+        keyword: "Personalizar faturas e ratear descontos",
+        tip: "Billing Conductor customiza faturas internas/clientes; Organizations consolida a fatura real."
+      }
+    ];
+
+    const state = {
+      category: "all",
+      wrongOnly: false,
+      deck: [],
+      index: 0,
+      answers: {},
+      optionOrder: {},
+      wrongIds: new Set(),
+      finished: false
+    };
+
+    const elThemeBtn = document.getElementById("themeBtn");
+    const elCategory = document.getElementById("categoryFilter");
+    const elShuffle = document.getElementById("shuffleBtn");
+    const elWrongOnly = document.getElementById("wrongOnlyBtn");
+    const elScoreText = document.getElementById("scoreText");
+    const elProgressBar = document.getElementById("progressBar");
+    const elCardBox = document.getElementById("cardBox");
+    const elPrev = document.getElementById("prevBtn");
+    const elReset = document.getElementById("resetBtn");
+    const elNext = document.getElementById("nextBtn");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        elThemeBtn.textContent = "☀️ Modo Claro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        elThemeBtn.textContent = "🌙 Modo Escuro";
+      }
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      if (saved === "dark" || saved === "light") {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    }
+
+    elThemeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+
+    function saveProgress() {
+      try {
+        const payload = {
+          answers: state.answers,
+          optionOrder: state.optionOrder,
+          wrongIds: Array.from(state.wrongIds)
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+          if (parsed.optionOrder && typeof parsed.optionOrder === "object") state.optionOrder = parsed.optionOrder;
+          if (Array.isArray(parsed.wrongIds)) state.wrongIds = new Set(parsed.wrongIds);
+        }
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function assignOptionOrders(cards) {
+      cards.forEach((c) => {
+        if (!state.optionOrder[c.id]) {
+          state.optionOrder[c.id] = Math.random() < 0.5
+            ? [c.answer, c.distractor]
+            : [c.distractor, c.answer];
+        }
+      });
+    }
+
+    function rebuildDeck(shouldShuffle = false) {
+      let filtered = CARDS.filter((c) => state.category === "all" || c.cat === state.category);
+      if (state.wrongOnly) {
+        filtered = filtered.filter((c) => state.wrongIds.has(c.id));
+        if (filtered.length === 0) {
+          state.wrongOnly = false;
+          filtered = CARDS.filter((c) => state.category === "all" || c.cat === state.category);
+        }
+      }
+      state.deck = shouldShuffle ? shuffleArray(filtered) : filtered;
+      state.index = 0;
+      state.finished = false;
+      assignOptionOrders(state.deck);
+      saveProgress();
+      render();
+    }
+
+    function updateHeaderStats() {
+      const answeredEntries = Object.values(state.answers);
+      const totalAnswered = answeredEntries.length;
+      const totalCorrect = answeredEntries.filter((a) => a.isCorrect).length;
+      const pct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elScoreText.innerHTML = `Acertos: <strong>${totalCorrect}/${totalAnswered}</strong> (${pct}%)`;
+
+      const wrongCount = state.wrongIds.size;
+      elWrongOnly.textContent = `Só errados (${wrongCount})`;
+      elWrongOnly.disabled = wrongCount === 0 && !state.wrongOnly;
+
+      if (state.wrongOnly) {
+        elWrongOnly.classList.add("btn-primary");
+      } else {
+        elWrongOnly.classList.remove("btn-primary");
+      }
+
+      const progressPct = state.deck.length === 0
+        ? 0
+        : state.finished
+          ? 100
+          : Math.round(((state.index + 1) / state.deck.length) * 100);
+      elProgressBar.style.width = `${progressPct}%`;
+    }
+
+    function selectAnswer(optIndex) {
+      if (state.finished || state.deck.length === 0) return;
+      const card = state.deck[state.index];
+      if (state.answers[card.id]) return;
+
+      const options = state.optionOrder[card.id];
+      const chosenText = options[optIndex];
+      const isCorrect = chosenText === card.answer;
+
+      state.answers[card.id] = { chosenIndex: optIndex, isCorrect };
+      if (isCorrect) {
+        state.wrongIds.delete(card.id);
+      } else {
+        state.wrongIds.add(card.id);
+      }
+      saveProgress();
+      render();
+    }
+
+    function resetCurrentSelection() {
+      state.deck.forEach((c) => {
+        delete state.answers[c.id];
+        delete state.optionOrder[c.id];
+        state.wrongIds.delete(c.id);
+      });
+      state.finished = false;
+      state.index = 0;
+      assignOptionOrders(state.deck);
+      saveProgress();
+      render();
+    }
+
+    function renderSummary() {
+      let deckAnswered = 0;
+      let deckCorrect = 0;
+
+      state.deck.forEach((c) => {
+        const res = state.answers[c.id];
+        if (res) {
+          deckAnswered++;
+          if (res.isCorrect) deckCorrect++;
+        }
+      });
+
+      const pct = deckAnswered > 0 ? Math.round((deckCorrect / deckAnswered) * 100) : 0;
+      const hasWrong = state.wrongIds.size > 0;
+
+      elCardBox.innerHTML = `
+        <div class="summary-box">
+          <div class="card-meta">
+            <span class="cat-tag">Rodada concluída</span>
+            <span class="counter-text">${state.deck.length} cards nesta seleção</span>
+          </div>
+          <div>
+            <p class="summary-title">Você acertou ${deckCorrect} de ${deckAnswered} cards respondidos (${pct}%).</p>
+            <p class="brand-sub" style="color: var(--muted); margin-top: 6px;">
+              ${pct >= 70
+                ? "Excelente desempenho! Você já está acima da nota de corte de 70% da AWS."
+                : "Ótimo treino! Use o filtro de erros abaixo para revisar e fixar os serviços que escaparam."}
+            </p>
+          </div>
+          <div class="summary-actions">
+            ${hasWrong ? `
+              <button id="summaryWrongBtn" type="button" class="btn btn-primary">
+                Revisar errados (${state.wrongIds.size})
+              </button>
+            ` : ""}
+            <button id="summaryRestartBtn" type="button" class="btn">
+              Refazer seleção atual
+            </button>
+          </div>
+        </div>
+      `;
+
+      const summaryWrongBtn = document.getElementById("summaryWrongBtn");
+      if (summaryWrongBtn) {
+        summaryWrongBtn.addEventListener("click", () => {
+          state.wrongOnly = true;
+          state.wrongIds.forEach((id) => {
+            delete state.answers[id];
+            delete state.optionOrder[id];
+          });
+          rebuildDeck(true);
+        });
+      }
+
+      document.getElementById("summaryRestartBtn").addEventListener("click", resetCurrentSelection);
+      elPrev.disabled = false;
+      elNext.disabled = true;
+    }
+
+    function render() {
+      updateHeaderStats();
+
+      if (state.deck.length === 0) {
+        elCardBox.innerHTML = `<p style="color: var(--muted); text-align: center; padding: 24px 0;">Nenhum flashcard encontrado para este filtro.</p>`;
+        elPrev.disabled = true;
+        elNext.disabled = true;
+        return;
+      }
+
+      if (state.finished) {
+        renderSummary();
+        return;
+      }
+
+      const card = state.deck[state.index];
+      const options = state.optionOrder[card.id];
+      const answered = state.answers[card.id];
+      const labels = ["A", "B"];
+
+      const buttonsHtml = options.map((optText, idx) => {
+        const isCorrectOpt = optText === card.answer;
+        const isChosen = answered && answered.chosenIndex === idx;
+
+        let cls = "option-btn";
+        let icon = "";
+
+        if (answered) {
+          if (isCorrectOpt) {
+            cls += " opt-correct";
+            icon = `<span aria-hidden="true">✓</span>`;
+          } else if (isChosen && !isCorrectOpt) {
+            cls += " opt-wrong";
+            icon = `<span aria-hidden="true">✗</span>`;
+          } else {
+            cls += " opt-dim";
+          }
+        }
+
+        return `
+          <button type="button" data-opt="${idx}" class="${cls}" ${answered ? "disabled" : ""}>
+            <span class="option-label">
+              <span class="option-letter">${labels[idx]}</span>
+              <span>${optText}</span>
+            </span>
+            ${icon}
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (answered) {
+        const fbClass = answered.isCorrect ? "fb-correct" : "fb-wrong";
+        const fbTitle = answered.isCorrect
+          ? "Correto!"
+          : `Quase! Resposta certa: ${card.answer}.`;
+
+        feedbackHtml = `
+          <div class="feedback-box ${fbClass}">
+            <div class="feedback-title">${fbTitle}</div>
+            <div class="feedback-tip">
+              <strong>Palavra-chave:</strong> ${card.keyword} — ${card.tip}
+            </div>
+          </div>
+        `;
+      }
+
+      elCardBox.innerHTML = `
+        <div class="card-meta">
+          <span class="cat-tag">${CAT_LABELS[card.cat]}</span>
+          <span class="counter-text">Card ${state.index + 1} de ${state.deck.length}</span>
+        </div>
+
+        <p class="card-question">${card.desc}</p>
+
+        <div class="options-grid">
+          ${buttonsHtml}
+        </div>
+
+        ${feedbackHtml}
+      `;
+
+      elCardBox.querySelectorAll("button[data-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => selectAnswer(Number(btn.dataset.opt)));
+      });
+
+      elPrev.disabled = state.index === 0;
+      elNext.disabled = false;
+      elNext.textContent = state.index === state.deck.length - 1 ? "Finalizar ✓" : "Próximo →";
+    }
+
+    elCategory.addEventListener("change", (e) => {
+      state.category = e.target.value;
+      state.wrongOnly = false;
+      rebuildDeck(false);
+    });
+
+    elShuffle.addEventListener("click", () => {
+      state.deck.forEach((c) => delete state.optionOrder[c.id]);
+      rebuildDeck(true);
+    });
+
+    elWrongOnly.addEventListener("click", () => {
+      if (state.wrongIds.size === 0 && !state.wrongOnly) return;
+      state.wrongOnly = !state.wrongOnly;
+      if (state.wrongOnly) {
+        state.wrongIds.forEach((id) => {
+          delete state.answers[id];
+          delete state.optionOrder[id];
+        });
+      }
+      rebuildDeck(state.wrongOnly);
+    });
+
+    elPrev.addEventListener("click", () => {
+      if (state.finished) {
+        state.finished = false;
+        render();
+        return;
+      }
+      if (state.index > 0) {
+        state.index--;
+        render();
+      }
+    });
+
+    elNext.addEventListener("click", () => {
+      if (state.finished) return;
+      if (state.index < state.deck.length - 1) {
+        state.index++;
+        render();
+      } else {
+        state.finished = true;
+        render();
+      }
+    });
+
+    elReset.addEventListener("click", resetCurrentSelection);
+
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement === elCategory) return;
+      const key = e.key.toLowerCase();
+      if (key === "a" || key === "1") {
+        selectAnswer(0);
+      } else if (key === "b" || key === "2") {
+        selectAnswer(1);
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (!elNext.disabled) elNext.click();
+      } else if (e.key === "ArrowLeft") {
+        if (!elPrev.disabled) elPrev.click();
+      }
+    });
+
+    initTheme();
+    loadProgress();
+    rebuildDeck(false);
+  </script>
+</body>
+</html>
